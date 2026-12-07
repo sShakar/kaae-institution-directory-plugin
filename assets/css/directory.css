@@ -1,0 +1,209 @@
+/*
+ * KAAE Institution Directory
+ *
+ * Uses logical properties (margin-inline, padding-inline, inset-inline, text-align: start)
+ * so the layout mirrors automatically in right-to-left languages such as Arabic and Kurdish.
+ */
+
+.kaae-id-directory,
+.kaae-id-profile {
+	--kaae-id-border: #dcdcde;
+	--kaae-id-muted: #50575e;
+	--kaae-id-accent: #1d4f91;
+	--kaae-id-badge-bg: #eef3fa;
+	--kaae-id-status-bg: #e7f5ec;
+	--kaae-id-status-text: #1a5e34;
+	overflow-wrap: anywhere;
+	word-break: normal;
+}
+
+.kaae-id-directory .screen-reader-text,
+.kaae-id-profile .screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
+
+/* Directory */
+
+.kaae-id-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+	gap: 1.25rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.kaae-id-card {
+	display: flex;
+	gap: 1rem;
+	align-items: flex-start;
+	padding: 1.25rem;
+	border: 1px solid var(--kaae-id-border);
+	border-radius: 8px;
+	background: #fff;
+	text-align: start;
+}
+
+.kaae-id-card__logo {
+	flex: 0 0 4rem;
+}
+
+.kaae-id-card__logo img,
+.kaae-id-profile__logo img {
+	display: block;
+	width: 100%;
+	height: auto;
+	object-fit: contain;
+}
+
+.kaae-id-card__body {
+	flex: 1;
+	min-width: 0;
+}
+
+.kaae-id-card__title {
+	margin: 0 0 0.25rem;
+	font-size: 1.15rem;
+	line-height: 1.3;
+}
+
+.kaae-id-card__title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.kaae-id-card__title a:hover,
+.kaae-id-card__title a:focus {
+	color: var(--kaae-id-accent);
+	text-decoration: underline;
+}
+
+.kaae-id-card__acronym {
+	margin: 0;
+	font-weight: 600;
+	color: var(--kaae-id-accent);
+}
+
+.kaae-id-card__meta {
+	margin: 0.25rem 0 0;
+	color: var(--kaae-id-muted);
+	font-size: 0.9rem;
+}
+
+.kaae-id-card__more {
+	display: inline-block;
+	margin-block-start: 0.75rem;
+	font-size: 0.9rem;
+	font-weight: 600;
+}
+
+/* Badges */
+
+.kaae-id-badges {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+	margin: 0.75rem 0 0;
+}
+
+.kaae-id-badge {
+	display: inline-block;
+	padding: 0.15rem 0.6rem;
+	border-radius: 999px;
+	background: var(--kaae-id-badge-bg);
+	color: var(--kaae-id-accent);
+	font-size: 0.8rem;
+	line-height: 1.6;
+}
+
+.kaae-id-badge--status {
+	background: var(--kaae-id-status-bg);
+	color: var(--kaae-id-status-text);
+}
+
+.kaae-id-badge--strong {
+	font-weight: 700;
+}
+
+/* Profile */
+
+.kaae-id-profile__header {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1.25rem;
+	align-items: center;
+	margin-block-end: 1.5rem;
+}
+
+.kaae-id-profile__header .kaae-id-badges {
+	margin: 0;
+}
+
+.kaae-id-profile__logo {
+	flex: 0 0 auto;
+	width: min(10rem, 40%);
+}
+
+.kaae-id-profile__description {
+	margin-block-end: 2rem;
+}
+
+.kaae-id-profile__sections {
+	display: grid;
+	gap: 1.5rem;
+}
+
+.kaae-id-section {
+	padding: 1.25rem;
+	border: 1px solid var(--kaae-id-border);
+	border-radius: 8px;
+}
+
+.kaae-id-section__title {
+	margin: 0 0 0.75rem;
+	font-size: 1.1rem;
+}
+
+.kaae-id-details {
+	margin: 0;
+}
+
+.kaae-id-details__row {
+	display: grid;
+	grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+	gap: 0.25rem 1rem;
+	padding-block: 0.6rem;
+	border-block-start: 1px solid var(--kaae-id-border);
+}
+
+.kaae-id-details__row:first-child {
+	border-block-start: 0;
+}
+
+.kaae-id-details dt {
+	font-weight: 600;
+	color: var(--kaae-id-muted);
+}
+
+.kaae-id-details dd {
+	margin: 0;
+}
+
+.kaae-id-profile__back {
+	margin-block-start: 2rem;
+}
+
+@media (max-width: 600px) {
+	.kaae-id-card {
+		padding: 1rem;
+	}
+
+	.kaae-id-details__row {
+		grid-template-columns: 1fr;
+	}
+}

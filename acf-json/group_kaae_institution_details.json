@@ -1,0 +1,204 @@
+{
+    "key": "group_kaae_institution_details",
+    "title": "Institution Details",
+    "fields": [
+        {
+            "key": "field_kaae_tab_general",
+            "label": "General Information",
+            "name": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_kaae_institution_acronym",
+            "label": "Institution acronym",
+            "name": "institution_acronym",
+            "type": "text",
+            "instructions": "The short name used on KAAE pages, for example AUK. 2–15 characters: letters, numbers, \"&\" or \"-\".",
+            "required": 1,
+            "conditional_logic": 0,
+            "default_value": "",
+            "maxlength": 15,
+            "placeholder": "AUK",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_kaae_institution_city",
+            "label": "City",
+            "name": "institution_city",
+            "type": "text",
+            "instructions": "City of the main campus, for example Erbil.",
+            "required": 1,
+            "conditional_logic": 0,
+            "default_value": "",
+            "maxlength": 60,
+            "placeholder": "Erbil",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_kaae_institution_logo",
+            "label": "Institution logo",
+            "name": "institution_logo",
+            "type": "image",
+            "instructions": "Optional. JPG, PNG, WebP or SVG, up to 2 MB. A square or wide logo on a transparent or white background works best.",
+            "required": 0,
+            "conditional_logic": 0,
+            "return_format": "id",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": 2,
+            "mime_types": "jpg, jpeg, png, webp, svg",
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_kaae_tab_contact",
+            "label": "Contact Details",
+            "name": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_kaae_institution_website",
+            "label": "Website",
+            "name": "institution_website",
+            "type": "url",
+            "instructions": "Full address including https://, for example https://auk.edu.krd. Leave empty if unknown.",
+            "required": 0,
+            "conditional_logic": 0,
+            "default_value": "",
+            "placeholder": "https://"
+        },
+        {
+            "key": "field_kaae_institution_contact_email",
+            "label": "Contact email",
+            "name": "institution_contact_email",
+            "type": "email",
+            "instructions": "Public contact email for the institution. Leave empty if unknown.",
+            "required": 0,
+            "conditional_logic": 0,
+            "default_value": "",
+            "placeholder": "info@example.edu.krd",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_kaae_tab_accreditation",
+            "label": "Accreditation Information",
+            "name": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "placement": "top",
+            "endpoint": 0
+        },
+        {
+            "key": "field_kaae_alo_name",
+            "label": "Accreditation Liaison Officer (ALO)",
+            "name": "alo_name",
+            "type": "text",
+            "instructions": "Full name with title, as published by KAAE, for example Ms. Ajin Saadi.",
+            "required": 0,
+            "conditional_logic": 0,
+            "default_value": "",
+            "maxlength": 120,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_kaae_accreditation_phase",
+            "label": "Accreditation phase",
+            "name": "accreditation_phase",
+            "type": "select",
+            "instructions": "The institution's current phase in the KAAE accreditation process.",
+            "required": 1,
+            "conditional_logic": 0,
+            "choices": {
+                "Eligibility": "Eligibility",
+                "Candidacy": "Candidacy",
+                "Initial Accreditation": "Initial Accreditation"
+            },
+            "default_value": false,
+            "allow_null": 1,
+            "multiple": 0,
+            "ui": 0,
+            "return_format": "value",
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_kaae_phase_status",
+            "label": "Phase status",
+            "name": "phase_status",
+            "type": "select",
+            "instructions": "Leave empty while the phase is still under review.",
+            "required": 0,
+            "conditional_logic": 0,
+            "choices": {
+                "Eligibility Status Granted": "Eligibility Status Granted",
+                "Candidacy Status Granted": "Candidacy Status Granted",
+                "Initial Accreditation Granted": "Initial Accreditation Granted"
+            },
+            "default_value": false,
+            "allow_null": 1,
+            "multiple": 0,
+            "ui": 0,
+            "return_format": "value",
+            "ajax": 0,
+            "placeholder": ""
+        },
+        {
+            "key": "field_kaae_accreditation_date",
+            "label": "Relevant accreditation date",
+            "name": "accreditation_date",
+            "type": "date_picker",
+            "instructions": "The date the phase status was granted, for example the date of the KAAE Board of Trustees' decision. Shown and required only when a phase status is selected.",
+            "required": 1,
+            "conditional_logic": [
+                [
+                    {
+                        "field": "field_kaae_phase_status",
+                        "operator": "!=empty"
+                    }
+                ]
+            ],
+            "display_format": "F j, Y",
+            "return_format": "Ymd",
+            "first_day": 6
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "post_type",
+                "operator": "==",
+                "value": "kaae_institution"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Structured details for KAAE institution records. Loaded from the KAAE Institution Directory plugin (acf-json).",
+    "show_in_rest": 0,
+    "modified": 1765152000
+}

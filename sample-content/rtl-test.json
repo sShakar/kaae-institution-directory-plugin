@@ -1,0 +1,20 @@
+[
+    {
+        "slug": "rtl-layout-test",
+        "title": "تێکستی تاقیکردنەوەیی ناوێکی زۆر درێژ - احرف اختبار التصميم ذات الاسم الطويل جداً",
+        "status": "publish",
+        "type": "Private",
+        "content": "<!-- wp:paragraph -->\n<p>ئەمە تۆمارێکی تاقیکردنەوەیە بۆ پشکنینی پیشاندانی دەقی کوردی لە ڕاستەوە بۆ چەپ. هذا سجل تجريبي للتحقق من عرض النص العربي من اليمين إلى اليسار، ويحتوي على وصف طويل للتأكد من أن التصميم يبقى مقروءاً عندما تكون الأسماء والأوصاف أطول من المعتاد.</p>\n<!-- /wp:paragraph -->",
+        "fields": {
+            "institution_acronym": "RTL-TEST",
+            "institution_city": "هەولێر",
+            "institution_website": "",
+            "institution_contact_email": "",
+            "institution_logo": "",
+            "alo_name": "د. ئالان محەمەد",
+            "accreditation_phase": "Candidacy",
+            "phase_status": "",
+            "accreditation_date": ""
+        }
+    }
+]
