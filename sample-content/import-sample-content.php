@@ -72,6 +72,21 @@ foreach ( $files as $file ) {
 		foreach ( $record['fields'] as $name => $value ) {
 			if ( function_exists( 'update_field' ) ) {
 				update_field( 'field_kaae_' . $name, $value, $post_id );
+			} elseif ( is_array( $value ) ) {
+				// Repeater without SCF: row count + one meta entry per sub field.
+				update_post_meta( $post_id, $name, count( $value ) );
+				update_post_meta( $post_id, '_' . $name, 'field_kaae_' . $name );
+				$sub_keys = array(
+					'action_date'        => 'field_kaae_history_date',
+					'action_title'       => 'field_kaae_history_title',
+					'action_description' => 'field_kaae_history_description',
+				);
+				foreach ( array_values( $value ) as $i => $row ) {
+					foreach ( $row as $sub_name => $sub_value ) {
+						update_post_meta( $post_id, "{$name}_{$i}_{$sub_name}", $sub_value );
+						update_post_meta( $post_id, "_{$name}_{$i}_{$sub_name}", $sub_keys[ $sub_name ] );
+					}
+				}
 			} else {
 				update_post_meta( $post_id, $name, $value );
 				update_post_meta( $post_id, '_' . $name, 'field_kaae_' . $name );

@@ -194,6 +194,67 @@
 	margin: 0;
 }
 
+/* Accreditation history timeline */
+
+.kaae-id-history {
+	margin-block-start: 1.5rem;
+}
+
+.kaae-id-timeline {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.kaae-id-timeline__item {
+	position: relative;
+	padding-block: 0 1.25rem;
+	padding-inline-start: 1.5rem;
+	border-inline-start: 2px solid var(--kaae-id-border);
+}
+
+.kaae-id-timeline__item:last-child {
+	padding-block-end: 0;
+	border-inline-start-color: transparent;
+}
+
+.kaae-id-timeline__item::before {
+	content: "";
+	position: absolute;
+	inset-block-start: 0.3rem;
+	inset-inline-start: -7px;
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background: var(--kaae-id-accent);
+}
+
+.kaae-id-timeline__date {
+	display: block;
+	color: var(--kaae-id-muted);
+	font-size: 0.85rem;
+	font-weight: 600;
+}
+
+.kaae-id-timeline__title {
+	margin: 0.15rem 0 0;
+	font-size: 1rem;
+	line-height: 1.4;
+}
+
+.kaae-id-timeline__description {
+	margin-block-start: 0.35rem;
+	font-size: 0.95rem;
+}
+
+.kaae-id-timeline__description p {
+	margin: 0 0 0.5rem;
+}
+
+.kaae-id-timeline__description p:last-child {
+	margin-block-end: 0;
+}
+
 .kaae-id-profile__back {
 	margin-block-start: 2rem;
 }

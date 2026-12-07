@@ -40,7 +40,11 @@ function kaae_id_get_email( $post_id = 0 ) {
 }
 
 function kaae_id_get_date( $post_id = 0 ) {
-	$raw = (string) kaae_id_get_value( 'accreditation_date', $post_id );
+	return kaae_id_format_date( (string) kaae_id_get_value( 'accreditation_date', $post_id ) );
+}
+
+function kaae_id_format_date( $raw ) {
+	$raw = trim( (string) $raw );
 	if ( '' === $raw ) {
 		return '';
 	}
@@ -50,6 +54,47 @@ function kaae_id_get_date( $post_id = 0 ) {
 		$date = DateTime::createFromFormat( 'Y-m-d', $raw, $utc );
 	}
 	return $date ? wp_date( get_option( 'date_format' ), $date->getTimestamp(), $utc ) : '';
+}
+
+/**
+ * Accreditation history rows, newest first.
+ *
+ * SCF stores a repeater as a row count in "accreditation_history" plus one
+ * meta entry per sub field, e.g. "accreditation_history_0_action_title".
+ * Reading that directly keeps the history visible even if SCF is inactive.
+ * Rows without a title are skipped.
+ *
+ * @return array[] Each row: date (formatted), datetime (Y-m-d), title, description.
+ */
+function kaae_id_get_history( $post_id = 0 ) {
+	$post_id = $post_id ? $post_id : get_the_ID();
+	$count   = absint( get_post_meta( $post_id, 'accreditation_history', true ) );
+	$rows    = array();
+
+	for ( $i = 0; $i < $count; $i++ ) {
+		$prefix = 'accreditation_history_' . $i . '_';
+		$title  = trim( (string) get_post_meta( $post_id, $prefix . 'action_title', true ) );
+		if ( '' === $title ) {
+			continue;
+		}
+		$raw_date = trim( (string) get_post_meta( $post_id, $prefix . 'action_date', true ) );
+		$rows[]   = array(
+			'sort'        => $raw_date,
+			'date'        => kaae_id_format_date( $raw_date ),
+			'datetime'    => preg_match( '/^(\d{4})(\d{2})(\d{2})$/', $raw_date, $m ) ? "$m[1]-$m[2]-$m[3]" : '',
+			'title'       => $title,
+			'description' => trim( (string) get_post_meta( $post_id, $prefix . 'action_description', true ) ),
+		);
+	}
+
+	usort(
+		$rows,
+		function ( $a, $b ) {
+			return strcmp( $b['sort'], $a['sort'] );
+		}
+	);
+
+	return $rows;
 }
 
 function kaae_id_get_logo( $post_id = 0, $size = 'medium' ) {

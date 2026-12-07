@@ -4,7 +4,7 @@ A WordPress plugin prototype for managing KAAE institution records centrally. In
 
 - Custom post type `kaae_institution` (title, description, normal publication statuses, revisions)
 - Taxonomy `kaae_institution_type` ("Institution Type", for example *Private*, *Public (Non-Profit)*)
-- "Institution Details" field group built with **Secure Custom Fields (SCF)** and shipped as JSON
+- "Institution Details" field group built with **Secure Custom Fields (SCF)** and shipped as JSON, including a **Repeater** for accreditation history
 - `[kaae_institution_directory]` shortcode for the directory, and an automatic profile on each institution page
 - Admin/Editor-only management through custom capabilities
 - Translation-ready, with RTL-friendly CSS
@@ -19,7 +19,9 @@ A WordPress plugin prototype for managing KAAE institution records centrally. In
 |---|---|
 | ![Institution directory](docs/screenshots/3-directory.png) | ![AUK profile](docs/screenshots/4-profile.png) |
 
-Directory card close-up: ![Directory card](docs/screenshots/5-directory-card.png)
+| Editing screen: Accreditation History (Repeater) | Directory card close-up |
+|---|---|
+| ![Editing screen, Accreditation History tab](docs/screenshots/6-editing-history.png) | ![Directory card](docs/screenshots/5-directory-card.png) |
 
 Test results: [docs/CHECKLIST.md](docs/CHECKLIST.md)
 
@@ -119,6 +121,19 @@ A theme can override either template by copying it to `yourtheme/kaae-institutio
 
 SCF saves each field as two meta rows: `institution_city = "Erbil"`, and `_institution_city = "field_kaae_institution_city"`, a reference that tells SCF which field definition the value belongs to. The logo is stored as an attachment ID, and the date as `Ymd` (for example `20260707`).
 
+The accreditation history Repeater is stored as a row count plus one meta row per sub field:
+
+```
+accreditation_history                        = 2
+accreditation_history_0_action_date          = 20260302
+accreditation_history_0_action_title         = Virtual visit
+accreditation_history_0_action_description   = To note the virtual visit on ...
+accreditation_history_1_action_date          = 20260707
+...
+```
+
+`kaae_id_get_history()` reads these rows directly from post meta, so the history keeps showing even if SCF is deactivated.
+
 ### Custom post type vs taxonomy vs custom field
 
 - **Custom post type**: a new *kind of content*, with its own admin menu, URLs and permissions. Each institution is one record, like a post or a page.
@@ -140,6 +155,19 @@ The fields are split into three tabs:
 | | Accreditation phase | `accreditation_phase` | Select | Required |
 | | Phase status | `phase_status` | Select | Optional |
 | | Relevant accreditation date | `accreditation_date` | Date Picker | Required **when shown** (see below) |
+| Accreditation History | Accreditation history | `accreditation_history` | Repeater | Optional; any number of rows |
+| | ↳ Date | `action_date` | Date Picker | Required in each row |
+| | ↳ Action title | `action_title` | Text | Required in each row, max 150 characters |
+| | ↳ Description | `action_description` | Text Area | Optional |
+
+### Accreditation history (Repeater)
+
+An institution goes through several accreditation actions over time, such as visits, Board decisions and status changes. The number of actions isn't fixed, so a fixed set of fields can't hold them. A Repeater lets editors add one row per action, with a date, a title and an optional description.
+
+- **Order:** on the profile, rows are sorted newest first by date, so editors can add them in any order.
+- **Display:** each row is shown in a timeline under **Accreditation History**.
+- **Empty rows:** rows without a title are skipped, an empty description is not printed, and the whole section is hidden when there are no rows.
+- **Collapsed view:** in the editor, collapsed rows show their title, which keeps long histories easy to scan.
 
 ### Conditional logic
 
@@ -198,6 +226,8 @@ TranslatePress translates the page as it is rendered, so the plugin needs no spe
 
 Fields that never need translating, such as the acronym, website and email, can be excluded in **TranslatePress → Advanced → Exclude strings** if needed.
 
-## Possible extension
+## Optional extension: included
 
-An SCF **Repeater** field for accreditation history (date, action title, description) could be added to the same field group. It would be shown as a timeline in `templates/profile.php`. This is not included in this version.
+The assignment's optional extension, an SCF **Repeater** for accreditation history with a date, action title and description, is included. See [Accreditation history (Repeater)](#accreditation-history-repeater) above.
+
+The sample rows for AUK and CUE use the accreditation actions published on their KAAE pages: the virtual visit, and the July 7, 2026 decision granting Eligibility status. That wording now lives in the history instead of in each institution's description.

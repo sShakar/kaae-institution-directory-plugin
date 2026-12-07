@@ -14,7 +14,14 @@
             "alo_name": "د. ئالان محەمەد",
             "accreditation_phase": "Candidacy",
             "phase_status": "",
-            "accreditation_date": ""
+            "accreditation_date": "",
+            "accreditation_history": [
+                {
+                    "action_date": "20260115",
+                    "action_title": "سەردانی هەڵسەنگاندن - زيارة تقييم",
+                    "action_description": "ئەمە ڕیزێکی تاقیکردنەوەیە بۆ پشکنینی پیشاندانی مێژووی متمانەپێدان لە ڕاستەوە بۆ چەپ. هذا صف تجريبي للتحقق من عرض سجل الاعتماد من اليمين إلى اليسار."
+                }
+            ]
         }
     }
 ]

@@ -57,6 +57,20 @@ The ✅/❌ rows were checked with `user_can()` for each test account, and the 4
 | Phase status selected | Date field shown and required |
 | Logo over 2 MB or wrong file type | Rejected by the image field |
 
+## Accreditation history (Repeater)
+
+| Check | Result |
+|---|---|
+| "Accreditation History" tab with the Repeater shows on the edit screen | ✅ (as test Editor) |
+| Saving an empty row | Blocked: "Date value is required", "Action title value is required" |
+| Adding a row (August 1, 2026, "Repeater test row") and saving | Shown on the public profile right away |
+| Row order on the profile | Newest first (Aug 1 → Jul 7 → Mar 2), whatever order the rows were added in |
+| Row with no description | Title and date shown; no empty description printed |
+| Institution with no history rows | "Accreditation History" section not printed |
+| Dates | Formatted with the site date format; `<time datetime="2026-07-07">` for machines |
+| Kurdish/Arabic history row, RTL, 375px | Timeline line and dots move to the right side; no horizontal scroll |
+| Re-running the sample import | Replaces the rows instead of adding duplicates (3 → 2 rows) |
+
 ## Responsive layout and right-to-left text
 
 | Check | Result |

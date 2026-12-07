@@ -93,6 +93,26 @@ $sections = array(
 		<?php endforeach; ?>
 	</div>
 
+	<?php $history = kaae_id_get_history( $post_id ); ?>
+	<?php if ( $history ) : ?>
+		<section class="kaae-id-section kaae-id-history">
+			<h2 class="kaae-id-section__title"><?php esc_html_e( 'Accreditation History', 'kaae-institution-directory' ); ?></h2>
+			<ol class="kaae-id-timeline">
+				<?php foreach ( $history as $row ) : ?>
+					<li class="kaae-id-timeline__item">
+						<?php if ( $row['date'] ) : ?>
+							<time class="kaae-id-timeline__date" datetime="<?php echo esc_attr( $row['datetime'] ); ?>"><?php echo esc_html( $row['date'] ); ?></time>
+						<?php endif; ?>
+						<h3 class="kaae-id-timeline__title" dir="auto"><?php echo esc_html( $row['title'] ); ?></h3>
+						<?php if ( $row['description'] ) : ?>
+							<div class="kaae-id-timeline__description" dir="auto"><?php echo wp_kses_post( wpautop( esc_html( $row['description'] ) ) ); ?></div>
+						<?php endif; ?>
+					</li>
+				<?php endforeach; ?>
+			</ol>
+		</section>
+	<?php endif; ?>
+
 	<?php $directory_url = kaae_id_directory_url(); ?>
 	<?php if ( $directory_url ) : ?>
 		<p class="kaae-id-profile__back">
